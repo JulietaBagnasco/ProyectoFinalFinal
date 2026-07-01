@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import "./Catalogo.css";
 
-[
+const PLANTILLA_DISCOS = [
   {
     name: "The Dark Side of the Moon",
     artist: "Pink Floyd",
@@ -133,7 +133,6 @@ const DISCOS_TOTALES = GENERAR_100_DISCOS();
 
 export default function Catalogo() {
   const [discos, setDiscos] = useState([]);
-  const [itemsPorPagina] = useState(12);
   const [visibleCount, setVisibleCount] = useState(12);
   const [cargando, setCargando] = useState(false);
 
@@ -144,11 +143,8 @@ export default function Catalogo() {
   const cargarMasDiscos = () => {
     if (cargando || visibleCount >= DISCOS_TOTALES.length) return;
     setCargando(true);
-
     setTimeout(() => {
-      setVisibleCount((prev) =>
-        Math.min(prev + itemsPorPagina, DISCOS_TOTALES.length),
-      );
+      setVisibleCount((prev) => Math.min(prev + 12, DISCOS_TOTALES.length));
       setCargando(false);
     }, 500);
   };
@@ -157,9 +153,7 @@ export default function Catalogo() {
     const manejarScroll = () => {
       const { scrollTop, scrollHeight, clientHeight } =
         document.documentElement;
-      if (scrollTop + clientHeight >= scrollHeight - 80) {
-        cargarMasDiscos();
-      }
+      if (scrollTop + clientHeight >= scrollHeight - 80) cargarMasDiscos();
     };
     window.addEventListener("scroll", manejarScroll);
     return () => window.removeEventListener("scroll", manejarScroll);
@@ -180,8 +174,8 @@ export default function Catalogo() {
   return (
     <div className="catalogo-wrapper">
       <div className="catalogo-header">
-        <h2>Catálogo completo</h2>
-        <p>Explorá los {DISCOS_TOTALES.length} títulos disponibles en REVERB</p>
+        <h2>Catálogo Esencial</h2>
+        <p>Explorá los {DISCOS_TOTALES.length} discos disponibles en REVERB</p>
       </div>
 
       <div className="grid-estilo-app">
@@ -215,7 +209,7 @@ export default function Catalogo() {
       {cargando && (
         <div className="spinner-container">
           <div className="loading-spinner"></div>
-          <p>Leyendo discos ópticos...</p>
+          <p>Leyendo discos...</p>
         </div>
       )}
     </div>

@@ -1,0 +1,140 @@
+.detalle-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+.btn-back-nav {
+  display: inline-block;
+  color: #9ca3af;
+  text-decoration: none;
+  margin-bottom: 2rem;
+  font-size: 0.95rem;
+  transition: color 0.2s;
+}
+
+.btn-back-nav:hover {
+  color: #ff76a1;
+}
+
+.detalle-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 40px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  padding: 30px;
+}
+
+@media (min-width: 768px) {
+  .detalle-grid {
+    grid-template-columns: 45% 1fr;
+    align-items: center;
+  }
+}
+
+.jewel-case-large {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  background-color: #16161a;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.album-cover-large {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cd-glossy-reflection {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.2) 0%,
+    rgba(255, 255, 255, 0) 30%,
+    rgba(255, 255, 255, 0.07) 50%,
+    rgba(255, 255, 255, 0) 70%,
+    rgba(255, 255, 255, 0.1) 100%
+  );
+  pointer-events: none;
+}
+
+/* Información */
+.detalle-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.badge {
+  align-self: flex-start;
+  background: rgba(142, 84, 233, 0.2);
+  color: #a78bfa;
+  border: 1px solid rgba(142, 84, 233, 0.4);
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.album-title {
+  font-size: 2.4rem;
+  color: #fff;
+  margin: 0 0 1rem 0;
+}
+
+.price-tag {
+  font-size: 2rem;
+  color: #ff76a1;
+  font-weight: 800;
+  margin-bottom: 1.5rem;
+}
+
+.album-description h3 {
+  color: #fff;
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+}
+
+.album-description p {
+  color: #9ca3af;
+  line-height: 1.6;
+  margin: 0 0 1.5rem 0;
+}
+
+.stock-info {
+  font-size: 0.95rem;
+  color: #9ca3af;
+  margin-bottom: 2rem;
+}
+
+.in-stock {
+  color: #4fdbcb;
+  font-weight: 600;
+}
+
+.btn-buy-disabled {
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: not-allowed;
+}
+
+.error-container {
+  text-align: center;
+  padding: 5rem;
+}

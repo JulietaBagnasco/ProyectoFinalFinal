@@ -191,12 +191,14 @@ export default function Navbar() {
             right: 0,
             width: "350px",
             height: "100vh",
+            maxHeight: "100vh",
             background: "#fff",
             boxShadow: "-5px 0 15px rgba(0,0,0,0.1)",
             zIndex: 1000,
             padding: "25px",
             display: "flex",
             flexDirection: "column",
+            boxSizing: "border-box",
           }}
         >
           <div
@@ -225,7 +227,7 @@ export default function Navbar() {
             </button>
           </div>
 
-          <div style={{ flexGrow: 1, overflowY: "auto", marginTop: "15px" }}>
+          <div style={{ flexGrow: 1, overflowY: "auto", marginTop: "15px", minHeight: "0" }}>
             {itemsCarrito.length === 0 ? (
               <p
                 style={{
@@ -290,8 +292,9 @@ export default function Navbar() {
             <div
               style={{
                 borderTop: "1px solid #eee",
-                paddingTop: "15px",
-                marginTop: "auto",
+                paddingTop: "20px",
+                marginTop: "10px",
+                background: "#fff",
               }}
             >
               <div
@@ -300,6 +303,7 @@ export default function Navbar() {
                   justifyContent: "space-between",
                   fontWeight: "bold",
                   marginBottom: "15px",
+                  fontSize: "1.1rem",
                 }}
               >
                 <span>Total:</span>
@@ -311,10 +315,11 @@ export default function Navbar() {
                   background: "#111",
                   color: "#fff",
                   border: "none",
-                  padding: "12px",
+                  padding: "14px",
                   borderRadius: "30px",
                   fontWeight: "bold",
                   cursor: "pointer",
+                  transition: "background 0.2s",
                 }}
                 onClick={() => alert("¡Pedido simulado con éxito!")}
               >
